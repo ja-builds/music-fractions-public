@@ -110,7 +110,6 @@
     .level-card { transition: transform 0.2s, box-shadow 0.2s; }
     .level-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15); }
 
-    .user-btn-active { border-color: #4f46e5 !important; background: #eef2ff !important; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.35); }
     .palette-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .app-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
@@ -596,26 +595,8 @@
   </div>
   </div>
 
-  <!-- ========== USER SELECT SCREEN ========== -->
-  <div id="screen-user" class="hidden min-h-screen bg-gradient-to-br from-sky-100 via-amber-50 to-pink-100 flex flex-col items-center justify-center px-4 py-8">
-    <div class="text-center max-w-lg mb-8">
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-indigo-600 drop-shadow-sm tracking-tight">
-        FractionBeats
-      </h1>
-      <p class="mt-2 text-base sm:text-lg text-indigo-500 font-medium">
-        Who is playing today?
-      </p>
-    </div>
-    <div id="user-select-grid" class="flex flex-col sm:flex-row gap-4 w-full max-w-lg"></div>
-    <a href="#" onclick="showScreen('landing'); return false;"
-      class="mt-8 text-sm font-semibold text-slate-400 hover:text-indigo-500 underline underline-offset-2 transition-colors">
-      ← All Apps
-    </a>
-  </div>
-
   <!-- ========== HOME SCREEN ========== -->
   <div id="screen-home" class="hidden min-h-screen bg-gradient-to-br from-sky-100 via-amber-50 to-pink-100 flex flex-col items-center justify-center px-4 py-8">
-    <div id="user-switcher-home" class="mb-4 flex flex-wrap justify-center gap-2"></div>
     <div class="text-center max-w-lg">
       <h1 class="text-4xl sm:text-5xl font-extrabold text-indigo-600 drop-shadow-sm tracking-tight">
         FractionBeats
@@ -641,10 +622,6 @@
         class="text-sm font-semibold text-slate-400 hover:text-indigo-500 underline underline-offset-2 transition-colors mt-2">
         ← All Apps
       </a>
-      <button id="btn-switch-user"
-        class="text-sm font-semibold text-slate-400 hover:text-indigo-500 underline underline-offset-2 transition-colors">
-        Switch player
-      </button>
     </div>
   </div>
 
@@ -659,7 +636,6 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-600">Choose a Level</h2>
         <p id="levels-total-stars" class="text-sm font-bold text-amber-600 w-full sm:w-auto text-center sm:text-right"></p>
       </div>
-      <div id="user-switcher-levels" class="flex flex-wrap justify-center gap-2 mb-4"></div>
       <div id="level-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </div>
   </div>
@@ -692,7 +668,6 @@
   <!-- ========== GAME SCREEN ========== -->
   <div id="screen-game" class="hidden min-h-screen bg-gradient-to-br from-sky-100 via-amber-50 to-pink-100">
   <header class="text-center px-4 pt-3 pb-1">
-    <p id="game-player-label" class="mb-2 text-xs font-bold text-indigo-500"></p>
     <div class="flex flex-wrap items-center justify-center gap-2 mb-1">
       <button id="btn-levels-from-game"
         class="px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-indigo-600 font-bold text-xs hover:bg-indigo-50 active:scale-95 transition-all">
@@ -827,7 +802,6 @@
           The four Preliminary aural tests. At Preliminary each test is played <strong>once</strong> — so listen hard the first time.
         </p>
       </header>
-      <div id="aural-user-switcher" class="flex flex-wrap justify-center gap-2 mb-6"></div>
       <div id="aural-level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       <p class="text-center text-xs text-slate-500 font-medium mt-6 max-w-2xl mx-auto">
         Tests 1–4 are the four Preliminary aural tests. Every example is generated fresh each time to the
@@ -845,7 +819,6 @@
           ← Tests
         </button>
         <span id="aural-level-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-extrabold text-xs text-center"></span>
-        <p id="aural-player-label" class="text-xs font-bold text-blue-600"></p>
       </div>
 
       <div class="flex items-center justify-between gap-3">
@@ -1003,7 +976,6 @@
           Every question here comes from your three pieces.
         </p>
       </header>
-      <div id="gk-user-switcher" class="flex flex-wrap justify-center gap-2 mb-4"></div>
       <div class="flex justify-center mb-6">
         <button id="gk-btn-study" type="button"
           class="px-5 py-2.5 rounded-2xl border-2 border-orange-300 bg-white text-orange-700 font-extrabold text-sm transition-all active:scale-95">
@@ -1039,7 +1011,6 @@
           ← Cases
         </button>
         <span id="gk-level-badge" class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-extrabold text-xs text-center"></span>
-        <p id="gk-player-label" class="text-xs font-bold text-orange-600"></p>
       </div>
 
       <div class="flex items-center justify-between gap-3">
@@ -1106,7 +1077,6 @@
           Read the note on the staff, then find it on the violin — no finger numbers written on the page.
         </p>
       </header>
-      <div id="violin-user-switcher" class="flex flex-wrap justify-center gap-2 mb-4"></div>
       <div class="flex justify-center mb-6">
         <button id="violin-speed-toggle" type="button"
           class="px-5 py-2.5 rounded-2xl border-2 font-extrabold text-sm transition-all active:scale-95"></button>
@@ -1125,7 +1095,6 @@
           ← Levels
         </button>
         <span id="violin-level-badge" class="px-3 py-1 rounded-full bg-teal-100 text-teal-700 font-extrabold text-xs"></span>
-        <p id="violin-player-label" class="text-xs font-bold text-teal-600"></p>
       </div>
 
       <div class="flex items-center justify-between gap-3">
@@ -1331,11 +1300,8 @@
     const STORAGE_KEY = 'fractionbeats_v2';
     const LEGACY_STORAGE_KEY = 'fractionbeats_progress';
 
-    const USERS = [
-      { id: 'christian', name: 'Christian', emoji: '👦' },
-      { id: 'mum', name: 'Mum', emoji: '👩' },
-      { id: 'dad', name: 'Dad', emoji: '👨' },
-    ];
+    // One player per device. Progress is kept under this id in local storage.
+    const PLAYER_ID = 'player';
 
     const FREEPLAY_TYPES = [
       { kind: 'note', type: 'semibreve' }, { kind: 'note', type: 'minim' },
@@ -1400,7 +1366,6 @@
     ];
 
     // --- State ---
-    let currentUserId = 'christian';
     let currentLevelId = 1;
     let isFreePlay = false;
     let freePlayBarFocus = 0;
@@ -1433,10 +1398,6 @@
         return { id: 0, name: 'Free Play', numBars, beatsPerBar: 4, allowedTypes: Object.keys(TYPE_TO_UNIT), allowRests: true };
       }
       return LEVELS.find(l => l.id === currentLevelId) || LEVELS[0];
-    }
-
-    function getCurrentUser() {
-      return USERS.find(u => u.id === currentUserId) || USERS[0];
     }
 
     function getLevelAllowedUnits(maxUnits) {
@@ -1517,7 +1478,6 @@
     const screenLanding = document.getElementById('screen-landing');
     const screenExplorer = document.getElementById('screen-explorer');
     const screenNotes = document.getElementById('screen-notes');
-    const screenUser = document.getElementById('screen-user');
     const screenHome = document.getElementById('screen-home');
     const screenLevels = document.getElementById('screen-levels');
     const screenGame = document.getElementById('screen-game');
@@ -2689,40 +2649,41 @@
       }
     }
 
-    // --- Multi-user progress persistence ---
-    function defaultAppData() {
-      return {
-        currentUser: 'christian',
-        users: { christian: { stars: {} }, mum: { stars: {} }, dad: { stars: {} } },
-      };
-    }
+    // --- Progress persistence ---
+    const STAR_GROUPS = ['stars', 'violinStars', 'gkStars', 'auralStars'];
 
-    function migrateLegacyProgress(data) {
-      try {
-        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (legacy) {
-          const old = JSON.parse(legacy);
-          if (old.stars && Object.keys(old.stars).length) {
-            data.users.christian.stars = { ...data.users.christian.stars, ...old.stars };
-          }
-          localStorage.removeItem(LEGACY_STORAGE_KEY);
-        }
-      } catch {}
-      return data;
+    function defaultAppData() {
+      return { users: { [PLAYER_ID]: { stars: {} } } };
     }
 
     function loadAppData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         let data = raw ? JSON.parse(raw) : defaultAppData();
-        if (!data.users) data = migrateLegacyProgress(defaultAppData());
-        else data = migrateLegacyProgress(data);
-        USERS.forEach(u => {
-          if (!data.users[u.id]) data.users[u.id] = { stars: {} };
-          if (!data.users[u.id].violinStars) data.users[u.id].violinStars = {};
-          if (!data.users[u.id].gkStars) data.users[u.id].gkStars = {};
-          if (!data.users[u.id].auralStars) data.users[u.id].auralStars = {};
-        });
+        if (!data || !data.users) data = defaultAppData();
+        let changed = false;
+
+        // Saves made when the app had a player picker: carry on from whoever
+        // was playing last on this device. The other saves are left untouched.
+        if (!data.users[PLAYER_ID]) {
+          const last = data.users[data.currentUser] || Object.values(data.users)[0];
+          data.users[PLAYER_ID] = last ? JSON.parse(JSON.stringify(last)) : { stars: {} };
+          changed = true;
+        }
+        const player = data.users[PLAYER_ID];
+        STAR_GROUPS.forEach(group => { if (!player[group]) player[group] = {}; });
+
+        // Stars from the very first version, kept under a different key.
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const old = JSON.parse(legacy);
+          Object.entries((old && old.stars) || {}).forEach(([id, n]) => {
+            player.stars[id] = Math.max(player.stars[id] || 0, n);
+          });
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+          changed = true;
+        }
+        if (changed) saveAppData(data);
         return data;
       } catch { return defaultAppData(); }
     }
@@ -2733,7 +2694,7 @@
 
     function getUserStars() {
       const data = loadAppData();
-      return data.users[currentUserId]?.stars || {};
+      return data.users[PLAYER_ID]?.stars || {};
     }
 
     function getLevelStars(levelId) {
@@ -2742,7 +2703,7 @@
 
     function saveLevelStars(levelId, stars) {
       const data = loadAppData();
-      const userData = data.users[currentUserId];
+      const userData = data.users[PLAYER_ID];
       userData.stars[levelId] = Math.max(userData.stars[levelId] || 0, stars);
       saveAppData(data);
     }
@@ -2750,71 +2711,6 @@
     function getTotalStars() {
       const stars = getUserStars();
       return LEVELS.reduce((sum, l) => sum + (stars[l.id] || 0), 0);
-    }
-
-    function setCurrentUser(userId) {
-      currentUserId = userId;
-      const data = loadAppData();
-      data.currentUser = userId;
-      saveAppData(data);
-      renderAllUserSwitchers();
-      updateHomeScreen();
-    }
-
-    function renderUserSelectScreen() {
-      const grid = document.getElementById('user-select-grid');
-      grid.innerHTML = '';
-      USERS.forEach(user => {
-        const stars = loadAppData().users[user.id]?.stars || {};
-        const total = LEVELS.reduce((s, l) => s + (stars[l.id] || 0), 0);
-        const btn = document.createElement('button');
-        btn.className = 'flex-1 rounded-2xl border-2 border-indigo-200 bg-white/90 p-6 shadow-lg hover:border-indigo-400 active:scale-95 transition-all text-center';
-        btn.innerHTML = `
-          <span class="text-5xl">${user.emoji}</span>
-          <p class="mt-3 text-xl font-extrabold text-indigo-700">${user.name}</p>
-          <p class="mt-1 text-sm text-amber-600 font-bold">${total} stars earned</p>
-        `;
-        btn.addEventListener('click', () => {
-          setCurrentUser(user.id);
-          updateHomeScreen();
-          showScreen('home');
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function renderUserSwitcher(containerId, compact = false) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      el.innerHTML = '';
-      USERS.forEach(user => {
-        const btn = document.createElement('button');
-        const active = user.id === currentUserId;
-        btn.className = compact
-          ? `px-2.5 py-1 rounded-full text-xs font-bold border-2 transition-all active:scale-95 ${active ? 'user-btn-active border-indigo-500 bg-indigo-100 text-indigo-700' : 'border-slate-200 bg-white text-slate-500 hover:border-indigo-200'}`
-          : `px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition-all active:scale-95 ${active ? 'user-btn-active border-indigo-500 bg-indigo-100 text-indigo-700' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200'}`;
-        btn.textContent = `${user.emoji} ${user.name}`;
-        btn.addEventListener('click', () => {
-          if (user.id !== currentUserId) {
-            setCurrentUser(user.id);
-            if (!document.getElementById('screen-levels').classList.contains('hidden')) renderLevelCards();
-          }
-        });
-        el.appendChild(btn);
-      });
-    }
-
-    function renderGamePlayerLabel() {
-      const el = document.getElementById('game-player-label');
-      if (!el) return;
-      const user = getCurrentUser();
-      el.textContent = `Playing as ${user.emoji} ${user.name}`;
-    }
-
-    function renderAllUserSwitchers() {
-      renderUserSwitcher('user-switcher-home');
-      renderUserSwitcher('user-switcher-levels');
-      renderGamePlayerLabel();
     }
 
     function getContinueLevelId() {
@@ -2840,7 +2736,6 @@
       screenLanding.classList.toggle('hidden', name !== 'landing');
       screenExplorer.classList.toggle('hidden', name !== 'explorer');
       screenNotes.classList.toggle('hidden', name !== 'notes');
-      screenUser.classList.toggle('hidden', name !== 'user');
       screenHome.classList.toggle('hidden', name !== 'home');
       screenLevels.classList.toggle('hidden', name !== 'levels');
       screenGame.classList.toggle('hidden', name !== 'game');
@@ -2878,18 +2773,17 @@
     }
 
     function openBeats() {
-      renderUserSelectScreen();
-      showScreen('user');
+      updateHomeScreen();
+      showScreen('home');
     }
 
     function updateHomeScreen() {
-      const user = getCurrentUser();
       const total = getTotalStars();
       const max = LEVELS.length * 3;
       document.getElementById('home-greeting').textContent =
-        `Hi ${user.name}! Learn rhythms one level at a time.`;
+        'Learn rhythms one level at a time.';
       document.getElementById('home-total-stars').textContent =
-        total > 0 ? `${user.name} has ${total} of ${max} stars!` : `${user.name}, start your rhythm journey!`;
+        total > 0 ? `You have ${total} of ${max} stars!` : 'Start your rhythm journey!';
       const nextId = getContinueLevelId();
       const nextLevel = LEVELS.find(l => l.id === nextId);
       document.getElementById('continue-label').textContent =
@@ -2916,7 +2810,7 @@
         levelCardsGrid.appendChild(card);
       });
       document.getElementById('levels-total-stars').textContent =
-        `${getCurrentUser().name}: ${getTotalStars()} / ${LEVELS.length * 3} stars`;
+        `${getTotalStars()} / ${LEVELS.length * 3} stars`;
     }
 
     function showLevelsScreen() {
@@ -3179,7 +3073,6 @@
       gameLevelDesc.textContent = 'Build any rhythm you like — add notes and rests, then play!';
 
       setGameUIMode('freeplay');
-      renderGamePlayerLabel();
       initEmptyBars();
       buildBarNav();
       showScreen('game');
@@ -3234,7 +3127,6 @@
         numBars === 1 ? 'Watch the bar fill up!' : 'Watch the bars fill up!';
 
       setGameUIMode('level');
-      renderGamePlayerLabel();
       showScreen('game');
       resetExercise();
       requestAnimationFrame(() => resizeCanvas());
@@ -3245,7 +3137,6 @@
     document.getElementById('btn-all-levels-home').addEventListener('click', showLevelsScreen);
     document.getElementById('btn-freeplay-home').addEventListener('click', startFreePlay);
 
-    document.getElementById('btn-switch-user').addEventListener('click', () => { renderUserSelectScreen(); showScreen('user'); });
     document.getElementById('btn-back-home').addEventListener('click', () => { updateHomeScreen(); showScreen('home'); });
     document.getElementById('btn-home-from-game').addEventListener('click', () => { updateHomeScreen(); showScreen('home'); });
     document.getElementById('btn-levels-from-game').addEventListener('click', showLevelsScreen);
@@ -4278,13 +4169,13 @@ function explorerExploreNote(type, beats, name) {
     let tuneAnswered = false;
 
     function tuneGetStep() {
-      const v = loadAppData().users[currentUserId]?.tuneStep;
+      const v = loadAppData().users[PLAYER_ID]?.tuneStep;
       return Number.isInteger(v) ? Math.max(0, Math.min(TUNE_STEPS.length - 1, v)) : 0;
     }
 
     function tuneSetStep(step) {
       const data = loadAppData();
-      data.users[currentUserId].tuneStep = Math.max(0, Math.min(TUNE_STEPS.length - 1, step));
+      data.users[PLAYER_ID].tuneStep = Math.max(0, Math.min(TUNE_STEPS.length - 1, step));
       saveAppData(data);
     }
 
@@ -4554,8 +4445,6 @@ function explorerExploreNote(type, beats, name) {
       auralResults = [];
       const level = auralGetLevel();
       document.getElementById('aural-level-badge').textContent = `${level.emoji} ${level.name}`;
-      const user = getCurrentUser();
-      document.getElementById('aural-player-label').textContent = `${user.emoji} ${user.name}`;
       showScreen('aural-game');
       auralShowRound();
     }
@@ -4589,42 +4478,26 @@ function explorerExploreNote(type, beats, name) {
 
     // ---------- Progress ----------
     function auralGetLevelStars(levelId) {
-      return loadAppData().users[currentUserId]?.auralStars?.[levelId] || 0;
+      return loadAppData().users[PLAYER_ID]?.auralStars?.[levelId] || 0;
     }
 
     function auralSaveLevelStars(levelId, stars) {
       const data = loadAppData();
-      const u = data.users[currentUserId];
+      const u = data.users[PLAYER_ID];
       if (!u.auralStars) u.auralStars = {};
       u.auralStars[levelId] = Math.max(u.auralStars[levelId] || 0, stars);
       saveAppData(data);
     }
 
     function auralGetTotalStars() {
-      const s = loadAppData().users[currentUserId]?.auralStars || {};
+      const s = loadAppData().users[PLAYER_ID]?.auralStars || {};
       return AURAL_LEVELS.reduce((sum, l) => sum + (s[l.id] || 0), 0);
     }
 
     // ---------- Test select ----------
     function auralRenderLevelSelect() {
-      const el = document.getElementById('aural-user-switcher');
-      el.innerHTML = '';
-      USERS.forEach(user => {
-        const btn = document.createElement('button');
-        const active = user.id === currentUserId;
-        btn.className = `px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition-all active:scale-95 ${
-          active ? 'border-blue-500 bg-blue-100 text-blue-700 shadow-[0_0_0_4px_rgba(59,130,246,0.25)]'
-                 : 'border-slate-200 bg-white text-slate-600 hover:border-blue-200'}`;
-        btn.textContent = `${user.emoji} ${user.name}`;
-        btn.addEventListener('click', () => {
-          if (user.id !== currentUserId) { setCurrentUser(user.id); auralRenderLevelSelect(); }
-        });
-        el.appendChild(btn);
-      });
-
-      const user = getCurrentUser();
       document.getElementById('aural-total-stars').textContent =
-        `${user.name}: ${auralGetTotalStars()} of ${AURAL_LEVELS.length * 3} stars`;
+        `${auralGetTotalStars()} of ${AURAL_LEVELS.length * 3} stars`;
 
       const grid = document.getElementById('aural-level-grid');
       grid.innerHTML = '';
@@ -5460,8 +5333,6 @@ function explorerExploreNote(type, beats, name) {
       gkWrong = 0;
       gkMissed = [];
       document.getElementById('gk-level-badge').textContent = `${level.emoji} ${level.name}`;
-      const user = getCurrentUser();
-      document.getElementById('gk-player-label').textContent = `${user.emoji} ${user.name}`;
       showScreen('gk-game');
       gkShowQuestion();
     }
@@ -5503,45 +5374,26 @@ function explorerExploreNote(type, beats, name) {
 
     // --- Progress (shares the app's user profiles) ---
     function gkGetLevelStars(levelId) {
-      return loadAppData().users[currentUserId]?.gkStars?.[levelId] || 0;
+      return loadAppData().users[PLAYER_ID]?.gkStars?.[levelId] || 0;
     }
 
     function gkSaveLevelStars(levelId, stars) {
       const data = loadAppData();
-      const userData = data.users[currentUserId];
+      const userData = data.users[PLAYER_ID];
       if (!userData.gkStars) userData.gkStars = {};
       userData.gkStars[levelId] = Math.max(userData.gkStars[levelId] || 0, stars);
       saveAppData(data);
     }
 
     function gkGetTotalStars() {
-      const stars = loadAppData().users[currentUserId]?.gkStars || {};
+      const stars = loadAppData().users[PLAYER_ID]?.gkStars || {};
       return GK_LEVELS.reduce((sum, l) => sum + (stars[l.id] || 0), 0);
     }
 
     // --- Case select + study sheet ---
-    function gkRenderUserSwitcher() {
-      const el = document.getElementById('gk-user-switcher');
-      el.innerHTML = '';
-      USERS.forEach(user => {
-        const btn = document.createElement('button');
-        const active = user.id === currentUserId;
-        btn.className = `px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition-all active:scale-95 ${
-          active ? 'border-orange-500 bg-orange-100 text-orange-700 shadow-[0_0_0_4px_rgba(249,115,22,0.25)]'
-                 : 'border-slate-200 bg-white text-slate-600 hover:border-orange-200'}`;
-        btn.textContent = `${user.emoji} ${user.name}`;
-        btn.addEventListener('click', () => {
-          if (user.id !== currentUserId) { setCurrentUser(user.id); gkRenderLevelSelect(); }
-        });
-        el.appendChild(btn);
-      });
-    }
-
     function gkRenderLevelSelect() {
-      gkRenderUserSwitcher();
-      const user = getCurrentUser();
       document.getElementById('gk-total-stars').textContent =
-        `${user.name}: ${gkGetTotalStars()} of ${GK_LEVELS.length * 3} stars`;
+        `${gkGetTotalStars()} of ${GK_LEVELS.length * 3} stars`;
 
       const grid = document.getElementById('gk-level-grid');
       grid.innerHTML = '';
@@ -6195,8 +6047,6 @@ function explorerExploreNote(type, beats, name) {
       violinLocked = false;
 
       document.getElementById('violin-level-badge').textContent = `Level ${level.id} · ${level.emoji} ${level.name}`;
-      const user = getCurrentUser();
-      document.getElementById('violin-player-label').textContent = `${user.emoji} ${user.name}`;
 
       const useFingerboard = level.answer === 'fingerboard';
       violinFingerboardEl.classList.toggle('hidden', !useFingerboard);
@@ -6258,43 +6108,23 @@ function explorerExploreNote(type, beats, name) {
     // --- String Quest progress (shares the app's user profiles) ---
     function violinGetLevelStars(levelId) {
       const data = loadAppData();
-      return data.users[currentUserId]?.violinStars?.[levelId] || 0;
+      return data.users[PLAYER_ID]?.violinStars?.[levelId] || 0;
     }
 
     function violinSaveLevelStars(levelId, stars) {
       const data = loadAppData();
-      const userData = data.users[currentUserId];
+      const userData = data.users[PLAYER_ID];
       if (!userData.violinStars) userData.violinStars = {};
       userData.violinStars[levelId] = Math.max(userData.violinStars[levelId] || 0, stars);
       saveAppData(data);
     }
 
-    function violinGetTotalStars(userId = currentUserId) {
-      const stars = loadAppData().users[userId]?.violinStars || {};
+    function violinGetTotalStars() {
+      const stars = loadAppData().users[PLAYER_ID]?.violinStars || {};
       return VIOLIN_LEVELS.reduce((sum, l) => sum + (stars[l.id] || 0), 0);
     }
 
     // --- Level select screen ---
-    function violinRenderUserSwitcher() {
-      const el = document.getElementById('violin-user-switcher');
-      el.innerHTML = '';
-      USERS.forEach(user => {
-        const btn = document.createElement('button');
-        const active = user.id === currentUserId;
-        btn.className = `px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition-all active:scale-95 ${
-          active ? 'border-teal-500 bg-teal-100 text-teal-700 shadow-[0_0_0_4px_rgba(20,184,166,0.25)]'
-                 : 'border-slate-200 bg-white text-slate-600 hover:border-teal-200'}`;
-        btn.textContent = `${user.emoji} ${user.name}`;
-        btn.addEventListener('click', () => {
-          if (user.id !== currentUserId) {
-            setCurrentUser(user.id);
-            violinRenderLevelSelect();
-          }
-        });
-        el.appendChild(btn);
-      });
-    }
-
     function violinRenderSpeedToggle() {
       const btn = document.getElementById('violin-speed-toggle');
       btn.textContent = violinSpeedRound ? '⏱️ Speed Round: ON' : '⏱️ Speed Round: off';
@@ -6306,12 +6136,10 @@ function explorerExploreNote(type, beats, name) {
     }
 
     function violinRenderLevelSelect() {
-      violinRenderUserSwitcher();
       violinRenderSpeedToggle();
-      const user = getCurrentUser();
       const total = violinGetTotalStars();
       document.getElementById('violin-total-stars').textContent =
-        `${user.name}: ${total} of ${VIOLIN_LEVELS.length * 3} stars`;
+        `${total} of ${VIOLIN_LEVELS.length * 3} stars`;
 
       const grid = document.getElementById('violin-level-grid');
       grid.innerHTML = '';
@@ -6383,10 +6211,7 @@ function explorerExploreNote(type, beats, name) {
 
     initMusicFont();
     updateAudioStatusUI();
-    const appData = loadAppData();
-    currentUserId = appData.currentUser || 'christian';
-    renderUserSelectScreen();
-    renderAllUserSwitchers();
+    loadAppData();
     updateHomeScreen();
     if (typeof notesResetAll === 'function') notesResetAll();
     showScreen('landing');
